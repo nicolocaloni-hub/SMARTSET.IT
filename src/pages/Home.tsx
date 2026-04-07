@@ -97,7 +97,7 @@ export default function Home() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-cyan-100 to-blue-50 rounded-3xl transform rotate-3 scale-105"></div>
               <img 
-                src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&q=80&w=1000" 
+                src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=1000" 
                 alt="Troupe cinematografica al lavoro sul set" 
                 className="relative z-10 rounded-3xl shadow-xl object-cover h-[500px] w-full"
                 referrerPolicy="no-referrer"
