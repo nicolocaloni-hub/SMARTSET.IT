@@ -12,7 +12,7 @@ export const appsData = [
       { title: 'Archivio in Cloud', description: 'Tutti i documenti sono salvati in modo sicuro e accessibili ovunque.' },
       { title: 'Template Pronti', description: 'Usa i nostri modelli standard o carica i tuoi documenti personalizzati.' }
     ],
-    url: 'https://smartset.it/docusmart'
+    url: 'https://docu-smartset.smart-set.it/'
   },
   {
     id: 'locsetvr',

@@ -1,17 +1,29 @@
 import { useParams, Navigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { appsData } from '../data/apps';
 import { ExternalLink, CheckCircle2, PlayCircle, Clock } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function AppDetail() {
   const { appId } = useParams();
   const app = appsData.find(a => a.id === appId);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const screenshots = [1, 2, 3, 4, 5, 6, 7];
 
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [appId]);
+
+  // Auto-play carousel
+  useEffect(() => {
+    if (app?.id === 'docu-smart') {
+      const interval = setInterval(() => {
+        setCurrentImageIndex((prev) => (prev + 1) % screenshots.length);
+      }, 3500);
+      return () => clearInterval(interval);
+    }
+  }, [app?.id, screenshots.length]);
 
   if (!app) {
     return <Navigate to="/" replace />;
@@ -100,22 +112,39 @@ export default function AppDetail() {
             className="relative mx-auto max-w-5xl"
           >
             {app.id === 'docu-smart' ? (
-              <div className="bg-white border border-slate-200 rounded-3xl shadow-xl p-6 md:p-10">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {/* Placeholder images - to be replaced with actual screenshots in the public folder */}
-                  {[1, 2, 3, 4, 5, 6].map((num) => (
-                    <div key={num} className="aspect-[9/19] bg-slate-100 rounded-2xl overflow-hidden shadow-md hover:scale-[1.02] transition-transform duration-300 border border-slate-200">
-                      <img 
-                        src={`/screenshot${num}.png`} 
-                        alt={`Screenshot ${num}`} 
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          // Fallback to a placeholder if the image is not yet uploaded
-                          (e.target as HTMLImageElement).src = `https://picsum.photos/seed/app${num}/400/800`;
-                        }}
+              <div className="bg-white border border-slate-200 rounded-3xl shadow-xl p-6 md:p-10 flex flex-col items-center">
+                <div className="relative w-full max-w-[300px] aspect-[9/19] bg-slate-900 rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-slate-800">
+                  <AnimatePresence>
+                    <motion.img 
+                      key={currentImageIndex}
+                      src={`/screenshot${screenshots[currentImageIndex]}.png`} 
+                      alt={`Screenshot ${screenshots[currentImageIndex]}`} 
+                      className="absolute inset-0 w-full h-full object-cover"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.8, ease: "easeInOut" }}
+                      onError={(e) => {
+                        // Fallback to a placeholder if the image is not yet uploaded
+                        (e.target as HTMLImageElement).src = `https://picsum.photos/seed/app${screenshots[currentImageIndex]}/400/800`;
+                      }}
+                    />
+                  </AnimatePresence>
+                  
+                  {/* Overlay gradient for dots visibility */}
+                  <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slate-900/80 to-transparent z-10 pointer-events-none"></div>
+                  
+                  {/* Dots */}
+                  <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-20">
+                    {screenshots.map((_, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrentImageIndex(idx)}
+                        className={`h-2 rounded-full transition-all duration-300 ${idx === currentImageIndex ? 'bg-cyan-400 w-6' : 'bg-white/50 w-2 hover:bg-white/80'}`}
+                        aria-label={`Vai allo screenshot ${idx + 1}`}
                       />
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
             ) : (
