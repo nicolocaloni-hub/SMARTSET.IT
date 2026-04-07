@@ -122,16 +122,21 @@ export default function AppDetail() {
             {app.id === 'docu-smart' || app.id === 'plan-budget-pro' || app.id === 'smart-scheduling-pro' ? (
               <div className="bg-white border border-slate-200 rounded-3xl shadow-xl p-6 md:p-10 flex flex-col items-center">
                 <div className="relative w-full max-w-[300px] aspect-[9/19] bg-slate-900 rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-slate-800">
-                  <AnimatePresence>
+                  <AnimatePresence mode="wait">
                     <motion.img 
                       key={currentImageIndex}
-                      src={`/${screenshots[currentImageIndex]}`} 
+                      src={`${import.meta.env.BASE_URL}${screenshots[currentImageIndex]}`} 
                       alt={`Screenshot ${currentImageIndex + 1}`} 
                       className="absolute inset-0 w-full h-full object-cover"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.8, ease: "easeInOut" }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
+                      onError={(e) => {
+                        console.error(`Failed to load image: ${e.currentTarget.src}`);
+                        // Fallback to a placeholder if the image fails to load
+                        e.currentTarget.src = `https://picsum.photos/seed/${app.id}${currentImageIndex}/300/600`;
+                      }}
                     />
                   </AnimatePresence>
                   
