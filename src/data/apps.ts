@@ -53,7 +53,7 @@ export const appsData = [
       { title: 'Gestione Fringes', description: 'Calcolo automatico di tasse, contributi e oneri sociali.' },
       { title: 'Export Professionale', description: 'Esporta in PDF o Excel formattati per bandi e investitori.' }
     ],
-    url: 'https://smartset.it/planbudgetpro'
+    url: 'https://planbudgetpro.smart-set.it/'
   },
   {
     id: 'smart-scheduling-pro',
