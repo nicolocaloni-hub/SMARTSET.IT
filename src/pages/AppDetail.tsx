@@ -8,7 +8,13 @@ export default function AppDetail() {
   const { appId } = useParams();
   const app = appsData.find(a => a.id === appId);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const screenshots = [1, 2, 3, 4, 5, 6, 7];
+  
+  let screenshots: string[] = [];
+  if (app?.id === 'docu-smart') {
+    screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `screenshot${num}.png`);
+  } else if (app?.id === 'plan-budget-pro') {
+    screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `budget${num}.png`);
+  }
 
   // Scroll to top on mount
   useEffect(() => {
@@ -17,7 +23,7 @@ export default function AppDetail() {
 
   // Auto-play carousel
   useEffect(() => {
-    if (app?.id === 'docu-smart') {
+    if ((app?.id === 'docu-smart' || app?.id === 'plan-budget-pro') && screenshots.length > 0) {
       const interval = setInterval(() => {
         setCurrentImageIndex((prev) => (prev + 1) % screenshots.length);
       }, 3500);
@@ -111,14 +117,14 @@ export default function AppDetail() {
             transition={{ delay: 0.2, duration: 0.7 }}
             className="relative mx-auto max-w-5xl"
           >
-            {app.id === 'docu-smart' ? (
+            {app.id === 'docu-smart' || app.id === 'plan-budget-pro' ? (
               <div className="bg-white border border-slate-200 rounded-3xl shadow-xl p-6 md:p-10 flex flex-col items-center">
                 <div className="relative w-full max-w-[300px] aspect-[9/19] bg-slate-900 rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-slate-800">
                   <AnimatePresence>
                     <motion.img 
                       key={currentImageIndex}
-                      src={`/screenshot${screenshots[currentImageIndex]}.png`} 
-                      alt={`Screenshot ${screenshots[currentImageIndex]}`} 
+                      src={`/${screenshots[currentImageIndex]}`} 
+                      alt={`Screenshot ${currentImageIndex + 1}`} 
                       className="absolute inset-0 w-full h-full object-cover"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -126,7 +132,7 @@ export default function AppDetail() {
                       transition={{ duration: 0.8, ease: "easeInOut" }}
                       onError={(e) => {
                         // Fallback to a placeholder if the image is not yet uploaded
-                        (e.target as HTMLImageElement).src = `https://picsum.photos/seed/app${screenshots[currentImageIndex]}/400/800`;
+                        (e.target as HTMLImageElement).src = `https://picsum.photos/seed/${app.id}${currentImageIndex}/400/800`;
                       }}
                     />
                   </AnimatePresence>
