@@ -125,7 +125,7 @@ export default function AppDetail() {
                   <AnimatePresence mode="wait">
                     <motion.img 
                       key={currentImageIndex}
-                      src={`${import.meta.env.BASE_URL}${screenshots[currentImageIndex]}`} 
+                      src={`/app/${screenshots[currentImageIndex]}`} 
                       alt={`Screenshot ${currentImageIndex + 1}`} 
                       className="absolute inset-0 w-full h-full object-cover"
                       initial={{ opacity: 0 }}
