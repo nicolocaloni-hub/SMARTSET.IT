@@ -1,13 +1,38 @@
 import { motion } from 'motion/react';
 import { documentsData } from '../data/documents';
-import { Download, FileText } from 'lucide-react';
-import { useEffect } from 'react';
+import { Download, FileText, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { downloadPDF } from '../utils/generatePDF';
+import { liberatoriaTesto } from '../data/liberatoriaTesto';
+import { contrattoAttoreTesto } from '../data/contrattoAttoreTesto';
 
 export default function Documents() {
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleDownload = async (docId: string, docName: string) => {
+    setDownloadingId(docId);
+    try {
+      let text = '';
+      if (docId === 'liberatoria-immagine') {
+        text = liberatoriaTesto;
+      } else if (docId === 'contratto-attore') {
+        text = contrattoAttoreTesto;
+      }
+      
+      if (text) {
+        await downloadPDF(text, docName, `${docId}.pdf`);
+      }
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pt-32 pb-24">
@@ -64,9 +89,17 @@ export default function Documents() {
                     </div>
                   </div>
 
-                  <button className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-cyan-50 border border-slate-200 hover:border-cyan-300 text-slate-700 hover:text-cyan-700 rounded-xl font-medium transition-all flex items-center justify-center gap-2 group shrink-0 shadow-sm">
-                    <Download size={18} className="text-slate-400 group-hover:text-cyan-600 transition-colors" />
-                    <span>Scarica</span>
+                  <button 
+                    onClick={() => handleDownload(doc.id, doc.name)}
+                    disabled={downloadingId === doc.id}
+                    className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-cyan-50 border border-slate-200 hover:border-cyan-300 text-slate-700 hover:text-cyan-700 rounded-xl font-medium transition-all flex items-center justify-center gap-2 group shrink-0 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {downloadingId === doc.id ? (
+                      <Loader2 size={18} className="animate-spin text-cyan-600" />
+                    ) : (
+                      <Download size={18} className="text-slate-400 group-hover:text-cyan-600 transition-colors" />
+                    )}
+                    <span>{downloadingId === doc.id ? 'Generazione...' : 'Scarica'}</span>
                   </button>
                 </div>
               );

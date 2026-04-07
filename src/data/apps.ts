@@ -66,6 +66,6 @@ export const appsData = [
       { title: 'Stripboard Drag&Drop', description: 'Riorganizza le scene con un\'interfaccia fluida e intuitiva.' },
       { title: 'Ottimizzazione IA', description: 'Riduci i tempi morti e ottimizza i giorni degli attori.' }
     ],
-    url: 'https://smartset.it/smartscheduling'
+    url: 'https://schedulingpro.smart-set.it/'
   }
 ];

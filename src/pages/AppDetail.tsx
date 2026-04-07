@@ -14,6 +14,8 @@ export default function AppDetail() {
     screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `screenshot${num}.png`);
   } else if (app?.id === 'plan-budget-pro') {
     screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `budget${num}.png`);
+  } else if (app?.id === 'smart-scheduling-pro') {
+    screenshots = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(num => `plan${num}.png`);
   }
 
   // Scroll to top on mount
@@ -23,7 +25,7 @@ export default function AppDetail() {
 
   // Auto-play carousel
   useEffect(() => {
-    if ((app?.id === 'docu-smart' || app?.id === 'plan-budget-pro') && screenshots.length > 0) {
+    if ((app?.id === 'docu-smart' || app?.id === 'plan-budget-pro' || app?.id === 'smart-scheduling-pro') && screenshots.length > 0) {
       const interval = setInterval(() => {
         setCurrentImageIndex((prev) => (prev + 1) % screenshots.length);
       }, 3500);
@@ -117,7 +119,7 @@ export default function AppDetail() {
             transition={{ delay: 0.2, duration: 0.7 }}
             className="relative mx-auto max-w-5xl"
           >
-            {app.id === 'docu-smart' || app.id === 'plan-budget-pro' ? (
+            {app.id === 'docu-smart' || app.id === 'plan-budget-pro' || app.id === 'smart-scheduling-pro' ? (
               <div className="bg-white border border-slate-200 rounded-3xl shadow-xl p-6 md:p-10 flex flex-col items-center">
                 <div className="relative w-full max-w-[300px] aspect-[9/19] bg-slate-900 rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-slate-800">
                   <AnimatePresence>
