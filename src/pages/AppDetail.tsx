@@ -132,10 +132,6 @@ export default function AppDetail() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.8, ease: "easeInOut" }}
-                      onError={(e) => {
-                        // Fallback to a placeholder if the image is not yet uploaded
-                        (e.target as HTMLImageElement).src = `https://picsum.photos/seed/${app.id}${currentImageIndex}/400/800`;
-                      }}
                     />
                   </AnimatePresence>
                   
