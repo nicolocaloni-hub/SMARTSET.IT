@@ -125,18 +125,13 @@ export default function AppDetail() {
                   <AnimatePresence mode="wait">
                     <motion.img 
                       key={currentImageIndex}
-                      src={`/${screenshots[currentImageIndex]}`} 
+                      src={`/${screenshots[currentImageIndex]}?v=2`} 
                       alt={`Screenshot ${currentImageIndex + 1}`} 
                       className="absolute inset-0 w-full h-full object-cover"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, ease: "easeInOut" }}
-                      onError={(e) => {
-                        console.error(`Failed to load image: ${e.currentTarget.src}`);
-                        // Fallback to a placeholder if the image fails to load
-                        e.currentTarget.src = `https://picsum.photos/seed/${app.id}${currentImageIndex}/300/600`;
-                      }}
                     />
                   </AnimatePresence>
                   
@@ -210,9 +205,9 @@ export default function AppDetail() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="aspect-video bg-slate-200 border border-slate-300 rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg"
+            className="aspect-video bg-slate-900 border border-slate-300 rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg"
           >
-            <div className="absolute inset-0 bg-[url('https://picsum.photos/seed/cinematech/1920/1080?blur=4')] bg-cover bg-center opacity-60 transition-opacity group-hover:opacity-70"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 opacity-80 transition-opacity group-hover:opacity-100"></div>
             <div className="absolute inset-0 flex items-center justify-center">
               {app.id !== 'runset' && app.id !== 'locsetvr' ? (
                 <div className="bg-slate-900/80 backdrop-blur-md px-8 py-5 rounded-2xl flex flex-col items-center shadow-xl border border-slate-700/50">
