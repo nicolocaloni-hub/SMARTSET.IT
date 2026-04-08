@@ -11,11 +11,11 @@ export default function AppDetail() {
   
   let screenshots: string[] = [];
   if (app?.id === 'docu-smart') {
-    screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `screenshot${num}.png`);
+    screenshots = Array.from({ length: 7 }, (_, i) => `IMG-20260407-WA${(i + 102).toString().padStart(4, '0')}.jpg`);
   } else if (app?.id === 'plan-budget-pro') {
-    screenshots = [1, 2, 3, 4, 5, 6, 7].map(num => `budget${num}.png`);
+    screenshots = Array.from({ length: 7 }, (_, i) => `IMG-20260407-WA${(i + 95).toString().padStart(4, '0')}.jpg`);
   } else if (app?.id === 'smart-scheduling-pro') {
-    screenshots = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(num => `plan${num}.png`);
+    screenshots = Array.from({ length: 11 }, (_, i) => `IMG-20260407-WA${(i + 84).toString().padStart(4, '0')}.jpg`);
   }
 
   // Scroll to top on mount
@@ -125,7 +125,7 @@ export default function AppDetail() {
                   <AnimatePresence mode="wait">
                     <motion.img 
                       key={currentImageIndex}
-                      src={`/app/${screenshots[currentImageIndex]}`} 
+                      src={`/${screenshots[currentImageIndex]}`} 
                       alt={`Screenshot ${currentImageIndex + 1}`} 
                       className="absolute inset-0 w-full h-full object-cover"
                       initial={{ opacity: 0 }}
