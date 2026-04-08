@@ -1,24 +1,66 @@
-import { useState } from 'react';
+import { useState, FormEvent, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, Twitter, Linkedin, Send, ArrowRight } from 'lucide-react';
+import { Instagram, Twitter, Linkedin, Send, ArrowRight, Loader2 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export default function Footer() {
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) return;
+    if (!name.trim() || !email.trim() || !message.trim()) return;
     
-    // Simulate sending email to smartset.info00@gmail.com
-    setName('');
-    setMessage('');
-    setIsSent(true);
-    
-    setTimeout(() => {
-      setIsSent(false);
-    }, 5000);
+    setIsSending(true);
+    setError(null);
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      console.error('EmailJS credentials missing. Please configure .env');
+      // Fallback for demo if keys aren't set yet
+      setTimeout(() => {
+        setIsSending(false);
+        setIsSent(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+        setTimeout(() => setIsSent(false), 5000);
+      }, 1500);
+      return;
+    }
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: name,
+          user_email: email,
+          message: message,
+          to_email: 'smartset.info00@gmail.com',
+        },
+        publicKey
+      );
+
+      setIsSent(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+      setTimeout(() => setIsSent(false), 5000);
+    } catch (err) {
+      console.error('Failed to send email:', err);
+      setError('Errore nell\'invio. Riprova più tardi.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -63,9 +105,7 @@ export default function Footer() {
             <h3 className="text-slate-900 font-semibold mb-4">Risorse</h3>
             <ul className="space-y-3">
               <li><Link to="/documenti" className="text-slate-600 hover:text-cyan-600 text-sm transition-colors">Libreria Documenti</Link></li>
-              <li><a href="#" className="text-slate-600 hover:text-cyan-600 text-sm transition-colors">Blog</a></li>
               <li><a href="#" className="text-slate-600 hover:text-cyan-600 text-sm transition-colors">Supporto</a></li>
-              <li><a href="#" className="text-slate-600 hover:text-cyan-600 text-sm transition-colors">FAQ</a></li>
             </ul>
           </div>
 
@@ -75,14 +115,25 @@ export default function Footer() {
             <p className="text-slate-600 text-sm mb-4">
               Hai domande? Inviaci un messaggio.
             </p>
-            <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
+            <form className="flex flex-col gap-3" onSubmit={handleSubmit} ref={formRef}>
               <input 
                 type="text" 
                 placeholder="Nome e Cognome" 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-4 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                disabled={isSending}
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-4 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all disabled:opacity-50"
+                style={{ width: '186.5px', height: '35px', paddingLeft: '14px', marginTop: '0px', marginLeft: '-11px' }}
+              />
+              <input 
+                type="email" 
+                placeholder="La tua Email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={isSending}
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-4 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all disabled:opacity-50"
                 style={{ width: '186.5px', height: '35px', paddingLeft: '14px', marginTop: '0px', marginLeft: '-11px' }}
               />
               <div className="relative flex items-start gap-2" style={{ marginLeft: '-21px' }}>
@@ -91,20 +142,21 @@ export default function Footer() {
                   value={isSent ? "" : message}
                   onChange={(e) => setMessage(e.target.value)}
                   required={!isSent}
-                  disabled={isSent}
+                  disabled={isSent || isSending}
                   rows={3}
-                  className={`w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-4 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all resize-none ${isSent ? 'text-green-600 placeholder:text-green-600 border-green-200 bg-green-50' : ''}`}
+                  className={`w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-4 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all resize-none disabled:opacity-50 ${isSent ? 'text-green-600 placeholder:text-green-600 border-green-200 bg-green-50' : ''}`}
                   style={{ paddingRight: '2px', marginLeft: '11px', marginRight: '-74px', paddingBottom: '72px', paddingTop: '8px', marginBottom: '10px', marginTop: '-1px', paddingLeft: '10px', height: '147px', width: '189.5px' }}
                 />
                 <button 
                   type="submit" 
-                  disabled={isSent}
+                  disabled={isSent || isSending}
                   className="mt-1 bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-300 disabled:cursor-not-allowed text-white p-2 rounded-lg transition-colors flex items-center justify-center shrink-0"
                   style={{ marginTop: '150px', paddingBottom: '8px', marginRight: '-7px', paddingRight: '12px', marginBottom: '-73px', marginLeft: '9px', paddingTop: '7px', paddingLeft: '13px', height: '35px', width: '52px' }}
                 >
-                  <ArrowRight size={18} />
+                  {isSending ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />}
                 </button>
               </div>
+              {error && <p className="text-red-500 text-xs mt-1 ml-[-11px]">{error}</p>}
             </form>
           </div>
 

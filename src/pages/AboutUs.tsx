@@ -20,8 +20,8 @@ export default function AboutUs() {
             
             {/* Introduzione */}
             <section>
-              <p className="text-xl md:text-2xl text-slate-800 leading-relaxed font-medium text-center font-[Arial]">
-                Fare cinema è una magia che richiede un'organizzazione perfetta. Dietro ogni inquadratura, ogni ciak e ogni emozione sullo schermo, c'è una macchina complessa fatta di persone, tempo e risorse. SmartSet nasce per proteggere questa magia, eliminando il caos organizzativo e restituendo spazio alla creatività.
+              <p className="text-xl md:text-2xl text-slate-800 leading-relaxed font-medium text-center font-[Arial] italic">
+                "Fare cinema è una magia che richiede un'organizzazione perfetta. Dietro ogni inquadratura, ogni ciak e ogni emozione sullo schermo, c'è una macchina complessa fatta di persone, tempo e risorse. SmartSet nasce per proteggere questa magia, eliminando il caos organizzativo e restituendo spazio alla creatività."
               </p>
             </section>
 
@@ -31,7 +31,7 @@ export default function AboutUs() {
                 La nostra storia
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed text-justify">
-                L'idea di SmartSet non è nata in un laboratorio informatico, ma sul campo. Tutto ha avuto inizio durante il corso di Produzione e Finanza del <strong>Centro Sperimentale di Cinematografia</strong>. Vivendo in prima persona la realtà dei set indipendenti, la scintilla è scoccata di fronte a problemi fin troppo comuni: la confusione dei documenti sparsi tra mille cartelle, i ritardi accumulati per inefficienze comunicative, l'enorme spreco di carta e, soprattutto, di tempo prezioso. Ci siamo resi conto che il cinema indipendente aveva bisogno di strumenti all'altezza della sua ambizione.
+                L’idea di SmartSet non è nata in un laboratorio informatico, ma <strong>sul campo</strong>. È nata vivendo in prima persona la realtà dei set indipendenti, dove la scintilla è scoccata di fronte a <strong>problemi</strong> fin troppo <strong>comuni</strong>: la confusione dei documenti sparsi tra mille cartelle, i ritardi dovuti a inefficienze comunicative, l’enorme spreco di carta e, soprattutto, di tempo prezioso. Ci siamo resi conto che il cinema indipendente aveva bisogno di strumenti all’altezza della sua ambizione.
               </p>
             </section>
 
