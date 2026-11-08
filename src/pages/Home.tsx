@@ -32,7 +32,7 @@ function Strip({ app, index, open, onToggle }: { app: AppInfo; index: number; op
           >
             <span className="font-mono text-xs tabular">{String(index + 1).padStart(2, '0')}</span>
             <span className="min-w-0">
-              <span className="font-display block text-2xl font-bold leading-[0.95] sm:truncate sm:text-[2rem] sm:leading-none">
+              <span className="font-display block truncate text-[1.375rem] font-bold leading-none sm:text-[2rem]">
                 {app.name}
               </span>
               <span className="mt-1 block text-[13px] leading-tight">{app.role}</span>
@@ -53,7 +53,7 @@ function Strip({ app, index, open, onToggle }: { app: AppInfo; index: number; op
               aria-label={`Apri ${app.name}`}
               className="flex items-center gap-1 border-l border-current/25 px-3 text-sm font-medium decoration-2 underline-offset-4 hover:underline sm:px-4"
             >
-              Apri <ArrowUpRight size={16} aria-hidden />
+              <span className="hidden sm:inline">Apri</span> <ArrowUpRight size={18} aria-hidden />
             </a>
           )}
         </div>
