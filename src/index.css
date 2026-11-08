@@ -1,1 +1,110 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #F4F1EA;
+  --color-paper-deep: #E9E3D6;
+  --color-ink: #1C1C1C;
+  --color-ink-soft: #4A4740;
+  --color-strip-yellow: #F7D44C;
+  --color-strip-blue: #3B5BA9;
+  --color-strip-green: #3F7A45;
+  --color-strip-salmon: #F2A99A;
+  --color-strip-beige: #E2DACA;
+  --color-cue: #B62A23;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-ink) var(--color-paper-deep);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-strip-yellow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-strip-blue);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le strisce entrano nel tabellone al caricamento */
+@keyframes strip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+.strip-enter {
+  animation: strip-in 560ms var(--ease-out-strong) both;
+}
+
+/* Barra di fine giornata: si stende da sinistra */
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.wipe-enter {
+  animation: wipe-in 700ms var(--ease-in-out-strong) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.rise-enter {
+  animation: rise-in 640ms var(--ease-out-strong) both;
+}
+
+.press {
+  transition: transform 160ms var(--ease-out-strong);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .strip-enter,
+  .wipe-enter,
+  .rise-enter {
+    animation: none;
+  }
+}

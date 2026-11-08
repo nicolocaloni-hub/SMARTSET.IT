@@ -14,9 +14,15 @@ import AboutUs from './pages/AboutUs';
 export default function App() {
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-slate-50">
+      <div className="flex min-h-screen flex-col">
+        <a
+          href="#contenuto"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        >
+          Vai al contenuto
+        </a>
         <Navbar />
-        <main className="flex-grow">
+        <main id="contenuto" className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/app/:appId" element={<AppDetail />} />

@@ -1,71 +1,144 @@
-import { Clapperboard, FileText, Calendar, Map, Wallet, Clock } from 'lucide-react';
+// Ogni strumento è una striscia del piano di lavorazione.
+// Il colore segue la convenzione dello stripboard: INT/EST, GIORNO/NOTTE.
+export type StripColor = 'white' | 'yellow' | 'blue' | 'green' | 'salmon' | 'beige';
 
-export const appsData = [
+export interface AppFeature {
+  title: string;
+  description: string;
+}
+
+export interface AppInfo {
+  id: string;
+  name: string;
+  code: string;
+  strip: StripColor;
+  role: string;
+  shortDescription: string;
+  description: string;
+  features: AppFeature[];
+  url?: string;
+  status: 'online' | 'soon';
+  screenshots: string[];
+}
+
+export const stripClass: Record<StripColor, string> = {
+  white: 'bg-white text-ink',
+  yellow: 'bg-strip-yellow text-ink',
+  blue: 'bg-strip-blue text-white',
+  green: 'bg-strip-green text-white',
+  salmon: 'bg-strip-salmon text-ink',
+  beige: 'bg-strip-beige text-ink',
+};
+
+const shot = (n: number) => `/IMG-20260407-WA${n.toString().padStart(4, '0')}.jpg`;
+
+export const appsData: AppInfo[] = [
   {
     id: 'docu-smart',
     name: 'Docu-SmartSet',
-    icon: FileText,
+    code: 'INT · GIORNO',
+    strip: 'white',
+    role: 'Liberatorie e contratti',
     shortDescription: 'Gestione intelligente di liberatorie e contratti sul set.',
-    description: 'La soluzione definitiva per digitalizzare, far firmare e archiviare in modo sicuro tutti i documenti legali della tua produzione direttamente dal set.',
+    description:
+      'Digitalizza, fai firmare e archivia in modo sicuro tutti i documenti legali della produzione, direttamente dal set.',
     features: [
-      { title: 'Firme Digitali', description: 'Fai firmare liberatorie e contratti direttamente su tablet o smartphone.' },
-      { title: 'Archivio in Cloud', description: 'Tutti i documenti sono salvati in modo sicuro e accessibili ovunque.' },
-      { title: 'Template Pronti', description: 'Usa i nostri modelli standard o carica i tuoi documenti personalizzati.' }
+      { title: 'Firme digitali', description: 'Fai firmare liberatorie e contratti direttamente su tablet o smartphone.' },
+      { title: 'Archivio in cloud', description: 'Tutti i documenti sono salvati in modo sicuro e accessibili ovunque.' },
+      { title: 'Template pronti', description: 'Usa i modelli standard o carica i tuoi documenti personalizzati.' },
     ],
-    url: 'https://docu-smartset.smart-set.it/'
+    url: 'https://docu-smartset.smart-set.it/',
+    status: 'online',
+    screenshots: [106, 103, 102, 104, 105].map(shot),
   },
   {
-    id: 'locsetvr',
-    name: 'LocSetVR',
-    icon: Map,
-    shortDescription: 'Esplora e organizza le location in realtà virtuale.',
-    description: 'Crea sopralluoghi virtuali a 360 gradi, prendi appunti spaziali e condividi le location con tutto il team senza dover tornare sul posto.',
+    id: 'plan-budget-pro',
+    name: 'Plan Budget Pro',
+    code: 'EST · GIORNO',
+    strip: 'yellow',
+    role: 'Budget e cashflow',
+    shortDescription: 'Preventivazione e controllo costi per produzioni indipendenti, con Cashflow Daily.',
+    description:
+      'Budgeting stile Movie Magic, pensato per il telefono e per il mercato italiano. Con Cashflow Daily registri le uscite di ogni giornata e tieni sotto controllo ogni voce di spesa.',
     features: [
-      { title: 'Tour a 360°', description: 'Naviga le location in modo immersivo dal tuo browser.' },
-      { title: 'Annotazioni Spaziali', description: 'Aggiungi note, misure e riferimenti direttamente nello spazio 3D.' },
-      { title: 'Condivisione Team', description: 'Invia il link del sopralluogo a regista e DOP in un clic.' }
+      { title: 'Top sheet dinamico', description: 'Visione d’insieme del budget aggiornata in tempo reale.' },
+      { title: 'Gestione fringes', description: 'Calcolo automatico di tasse, contributi e oneri sociali.' },
+      { title: 'Cashflow Daily', description: 'Entrate e uscite di ogni giornata di ripresa, con il saldo sempre in vista.' },
+      { title: 'Export professionale', description: 'Esporta in PDF o Excel formattati per bandi e investitori.' },
     ],
-    url: 'https://smartset.it/locsetvr',
-    comingSoon: true
+    url: 'https://planbudgetpro.smart-set.it/',
+    status: 'online',
+    screenshots: [99, 98, 96, 97, 101].map(shot),
+  },
+  {
+    id: 'smart-scheduling-pro',
+    name: 'Smart Scheduling Pro',
+    code: 'INT · NOTTE',
+    strip: 'blue',
+    role: 'Spoglio e piano di lavorazione',
+    shortDescription: 'Piani di lavorazione visivi, ottimizzati con l’IA.',
+    description:
+      'Spoglia il copione, crea stripboard interattive e lascia che l’algoritmo ti suggerisca il piano di lavorazione più efficiente. Dentro trovi anche l’ODG giornaliero.',
+    features: [
+      { title: 'Spoglio automatico', description: 'Importa la sceneggiatura e identifica personaggi e fabbisogni.' },
+      { title: 'Stripboard drag & drop', description: 'Riorganizza le scene con un’interfaccia fluida.' },
+      { title: 'Ottimizzazione IA', description: 'Riduci i tempi morti e ottimizza i giorni degli attori.' },
+      { title: 'ODG giornaliero', description: 'Compila l’ordine del giorno ed esportalo in PDF.' },
+    ],
+    url: 'https://schedulingpro.smart-set.it/',
+    status: 'online',
+    screenshots: [89, 90, 92, 87, 93].map(shot),
+  },
+  {
+    id: 'rent-to-a-friend',
+    name: 'Rent to a Friend',
+    code: 'EST · NOTTE',
+    strip: 'green',
+    role: 'Attrezzatura fra privati',
+    shortDescription: 'Prendi e presta attrezzatura audiovisiva fra privati.',
+    description:
+      'La piattaforma per noleggiare e prestare attrezzatura audiovisiva fra privati maggiorenni: annunci con foto, chat, prenotazioni, consegna e restituzione confermate, recensioni.',
+    features: [
+      { title: 'Annunci con foto', description: 'Pubblica la tua attrezzatura o trova quella che ti serve.' },
+      { title: 'Chat e prenotazioni', description: 'Accordati direttamente e blocca le date del noleggio.' },
+      { title: 'Consegna e recensioni', description: 'Conferma consegna e restituzione, poi lascia una recensione.' },
+    ],
+    url: 'https://rent-to-a-friend.it',
+    status: 'online',
+    screenshots: [],
   },
   {
     id: 'runset',
     name: 'RunSet',
-    icon: Clapperboard,
+    code: 'IN ARRIVO',
+    strip: 'salmon',
+    role: 'ODG e comunicazioni',
     shortDescription: 'Il motore del tuo set: ordini del giorno e comunicazioni.',
-    description: 'Genera e distribuisci Ordini del Giorno (Call Sheet) interattivi, traccia le presenze e invia notifiche push a tutta la troupe.',
+    description:
+      'Genera e distribuisci ordini del giorno interattivi, traccia le presenze e avvisa tutta la troupe con le notifiche.',
     features: [
-      { title: 'Call Sheet Smart', description: 'Crea ODG dinamici che si aggiornano in tempo reale per tutti.' },
-      { title: 'Notifiche Push', description: 'Avvisa istantaneamente la troupe di cambi di programma o meteo.' },
-      { title: 'Tracciamento Orari', description: 'Registra ingressi, uscite e straordinari con facilità.' }
+      { title: 'Call sheet smart', description: 'ODG dinamici che si aggiornano in tempo reale per tutti.' },
+      { title: 'Notifiche push', description: 'Avvisa subito la troupe di cambi di programma o meteo.' },
+      { title: 'Tracciamento orari', description: 'Registra ingressi, uscite e straordinari.' },
     ],
-    url: 'https://smartset.it/runset',
-    comingSoon: true
+    status: 'soon',
+    screenshots: [],
   },
   {
-    id: 'plan-budget-pro',
-    name: 'Plan budget pro',
-    icon: Wallet,
-    shortDescription: 'Preventivazione e controllo costi per produzioni indipendenti.',
-    description: 'Un budgeting tool stile Movie Magic, mobile-first, pensato per il mercato italiano. Tieni sotto controllo ogni singola voce di spesa.',
+    id: 'locsetvr',
+    name: 'LocSetVR',
+    code: 'IN ARRIVO',
+    strip: 'beige',
+    role: 'Sopralluoghi a 360°',
+    shortDescription: 'Esplora e organizza le location in realtà virtuale.',
+    description:
+      'Crea sopralluoghi virtuali a 360 gradi, prendi appunti nello spazio e condividi le location con il team senza tornare sul posto.',
     features: [
-      { title: 'Top Sheet Dinamico', description: 'Visione d\'insieme del budget aggiornata in tempo reale.' },
-      { title: 'Gestione Fringes', description: 'Calcolo automatico di tasse, contributi e oneri sociali.' },
-      { title: 'Export Professionale', description: 'Esporta in PDF o Excel formattati per bandi e investitori.' }
+      { title: 'Tour a 360°', description: 'Naviga le location in modo immersivo dal browser.' },
+      { title: 'Annotazioni spaziali', description: 'Aggiungi note, misure e riferimenti nello spazio 3D.' },
+      { title: 'Condivisione', description: 'Invia il sopralluogo a regista e DOP con un link.' },
     ],
-    url: 'https://planbudgetpro.smart-set.it/'
+    status: 'soon',
+    screenshots: [],
   },
-  {
-    id: 'smart-scheduling-pro',
-    name: 'Smart scheduling Pro',
-    icon: Clock,
-    shortDescription: 'Piani di lavorazione visivi e ottimizzati dall\'IA.',
-    description: 'Spoglia il copione, crea stripboard interattive e lascia che il nostro algoritmo ti suggerisca il piano di lavorazione più efficiente.',
-    features: [
-      { title: 'Spoglio Automatico', description: 'Importa la sceneggiatura e identifica automaticamente personaggi e fabbisogni.' },
-      { title: 'Stripboard Drag&Drop', description: 'Riorganizza le scene con un\'interfaccia fluida e intuitiva.' },
-      { title: 'Ottimizzazione IA', description: 'Riduci i tempi morti e ottimizza i giorni degli attori.' }
-    ],
-    url: 'https://schedulingpro.smart-set.it/'
-  }
 ];

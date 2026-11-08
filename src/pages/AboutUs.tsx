@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { useEffect } from 'react';
 
 export default function AboutUs() {
@@ -7,60 +6,68 @@ export default function AboutUs() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pt-32 pb-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-10 text-slate-900 tracking-tight">Chi Siamo</h1>
-          
-          <div className="bg-white rounded-xl p-8 md:p-12 shadow-sm border border-slate-200 space-y-12">
-            
-            {/* Introduzione */}
-            <section>
-              <p className="text-xl md:text-2xl text-slate-800 leading-relaxed font-medium text-center font-[Arial] italic">
-                "Fare cinema è una magia che richiede un'organizzazione perfetta. Dietro ogni inquadratura, ogni ciak e ogni emozione sullo schermo, c'è una macchina complessa fatta di persone, tempo e risorse. SmartSet nasce per proteggere questa magia, eliminando il caos organizzativo e restituendo spazio alla creatività."
-              </p>
-            </section>
+    <div className="pb-24 pt-28 lg:pt-36">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <h1 className="rise-enter font-display text-[clamp(3.5rem,10vw,6rem)] font-extrabold leading-[0.85]">Chi siamo</h1>
 
-            {/* La nostra storia */}
-            <section>
-              <h2 className="text-2xl font-bold text-cyan-700 mb-4 flex items-center gap-2">
-                La nostra storia
-              </h2>
-              <p className="text-lg text-slate-600 leading-relaxed text-justify">
-                L’idea di SmartSet non è nata in un laboratorio informatico, ma <strong>sul campo</strong>. È nata vivendo in prima persona la realtà dei set indipendenti, dove la scintilla è scoccata di fronte a <strong>problemi</strong> fin troppo <strong>comuni</strong>: la confusione dei documenti sparsi tra mille cartelle, i ritardi dovuti a inefficienze comunicative, l’enorme spreco di carta e, soprattutto, di tempo prezioso. Ci siamo resi conto che il cinema indipendente aveva bisogno di strumenti all’altezza della sua ambizione.
-              </p>
-            </section>
-
-            {/* La Mission */}
-            <section className="bg-slate-50 p-6 md:p-8 rounded-xl border border-slate-100">
-              <h2 className="text-2xl font-bold text-cyan-700 mb-4">
-                La nostra missione
-              </h2>
-              <p className="text-xl text-slate-700 leading-relaxed font-medium italic">
-                "Rendere il cinema indipendente alla portata di tutti."
-              </p>
-              <p className="text-lg text-slate-600 leading-relaxed mt-4">
-                Vogliamo raggiungere questo obiettivo digitalizzando e semplificando i processi organizzativi. Offriamo a Registi, Aiuto Registi e Producer una suite di strumenti intuitivi e potenti, perché crediamo che la tecnologia debba essere un alleato invisibile che ti permette di concentrarti su ciò che conta davvero: raccontare la tua storia.
-              </p>
-            </section>
-
-            {/* Il Founder */}
-            <section>
-              <h2 className="text-2xl font-bold text-cyan-700 mb-4">
-                Chi c'è dietro SmartSet
-              </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                Sono Nicolò Caloni, un producer che si occupa della parte creativa e finanziaria, e che lavora nel mondo dei cortometraggi tramite il service di produzione "<a href="https://www.instagram.com/prismafilm.pf?igsh=ZG5pZGV0c2Z3Y2lq" target="_blank" rel="noopener noreferrer" className="text-blue-500 font-bold drop-shadow-[0_0_8px_rgba(59,130,246,0.8)] hover:text-blue-400 transition-colors">PrismaFilm</a>". Dopo aver fatto esperienza pratica organizzando e producendo i miei progetti e quelli di giovani registi, ho vissuto sulla mia pelle le sfide e le frustrazioni della gestione di un set. Ho deciso così di unire la mia passione per il cinema con quella per la tecnologia e lo sviluppo software. SmartSet è il risultato di questa unione: ho creato esattamente gli strumenti che io per primo avrei voluto avere a disposizione sul set e che tuttora utilizzo.
-              </p>
-            </section>
-
-          </div>
-        </motion.div>
+        <p className="mt-10 max-w-[30ch] font-display text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[0.95]">
+          Fare cinema è una magia che richiede un’organizzazione perfetta.
+        </p>
+        <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-soft">
+          Dietro ogni inquadratura, ogni ciak e ogni emozione sullo schermo c’è una macchina complessa fatta di persone,
+          tempo e risorse. SmartSet nasce per proteggere questa magia, eliminando il caos organizzativo e restituendo
+          spazio alla creatività.
+        </p>
       </div>
+
+      <div className="mt-16 border-y border-ink bg-white">
+        <div className="mx-auto grid max-w-7xl gap-x-12 gap-y-14 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-20">
+          <section className="lg:col-span-6">
+            <h2 className="font-display text-3xl font-bold">La nostra storia</h2>
+            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">
+              L’idea di SmartSet non è nata in un laboratorio informatico, ma sul campo. È nata vivendo in prima persona
+              la realtà dei set indipendenti, di fronte a problemi fin troppo comuni: documenti sparsi tra mille
+              cartelle, ritardi dovuti a inefficienze comunicative, un enorme spreco di carta e, soprattutto, di tempo
+              prezioso. Il cinema indipendente aveva bisogno di strumenti all’altezza della sua ambizione.
+            </p>
+          </section>
+
+          <section className="lg:col-span-5 lg:col-start-8">
+            <h2 className="font-display text-3xl font-bold">La nostra missione</h2>
+            <p className="mt-4 bg-strip-yellow px-4 py-3 font-display text-3xl font-bold leading-none">
+              Rendere il cinema indipendente alla portata di tutti.
+            </p>
+            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-soft">
+              Digitalizziamo e semplifichiamo i processi organizzativi, con strumenti intuitivi per registi, aiuto
+              registi e producer. La tecnologia deve essere un alleato invisibile, che lascia concentrare su ciò che
+              conta: raccontare la propria storia.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <h2 className="font-display text-[clamp(2.5rem,5vw,4rem)] font-extrabold leading-[0.9] lg:col-span-5">
+            Chi c’è dietro SmartSet
+          </h2>
+          <p className="max-w-[62ch] text-lg leading-relaxed text-ink-soft lg:col-span-6 lg:col-start-7">
+            Sono Nicolò Caloni, producer: mi occupo della parte creativa e finanziaria e lavoro nel mondo dei
+            cortometraggi con il service di produzione{' '}
+            <a
+              href="https://www.instagram.com/prismafilm.pf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-ink underline"
+            >
+              PrismaFilm
+            </a>
+            . Organizzando e producendo i miei progetti e quelli di giovani registi ho vissuto sulla mia pelle le sfide
+            della gestione di un set. Così ho unito la passione per il cinema a quella per lo sviluppo software:
+            SmartSet raccoglie gli strumenti che io per primo avrei voluto sul set, e che tuttora uso.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
