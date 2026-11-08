@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T00:42:19+00:00",
+  "title": "Design System: SmartSet",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Carta da ufficio",
+        "canonical": "oklch(95.9% 0.010 87)",
+        "tonalRamp": [
+          "oklch(15% 0.010 87)",
+          "oklch(26% 0.010 87)",
+          "oklch(37% 0.010 87)",
+          "oklch(48% 0.010 87)",
+          "oklch(60% 0.010 87)",
+          "oklch(72% 0.010 87)",
+          "oklch(84% 0.010 87)",
+          "oklch(95% 0.010 87)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Carta di telaio",
+        "canonical": "oklch(91.7% 0.019 86)",
+        "tonalRamp": [
+          "oklch(15% 0.019 86)",
+          "oklch(26% 0.019 86)",
+          "oklch(37% 0.019 86)",
+          "oklch(48% 0.019 86)",
+          "oklch(60% 0.019 86)",
+          "oklch(72% 0.019 86)",
+          "oklch(84% 0.019 86)",
+          "oklch(95% 0.019 86)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Inchiostro di produzione",
+        "canonical": "oklch(22.6% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Inchiostro tenue",
+        "canonical": "oklch(39.9% 0.012 88)",
+        "tonalRamp": [
+          "oklch(15% 0.012 88)",
+          "oklch(26% 0.012 88)",
+          "oklch(37% 0.012 88)",
+          "oklch(48% 0.012 88)",
+          "oklch(60% 0.012 88)",
+          "oklch(72% 0.012 88)",
+          "oklch(84% 0.012 88)",
+          "oklch(95% 0.012 88)"
+        ]
+      },
+      "strip-white": {
+        "role": "tertiary",
+        "displayName": "Bianco INT · GIORNO",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(37% 0.000 90)",
+          "oklch(48% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "strip-yellow": {
+        "role": "secondary",
+        "displayName": "Giallo EST · GIORNO",
+        "canonical": "oklch(87.6% 0.154 94)",
+        "tonalRamp": [
+          "oklch(15% 0.038 94)",
+          "oklch(26% 0.040 94)",
+          "oklch(37% 0.060 94)",
+          "oklch(48% 0.081 94)",
+          "oklch(60% 0.103 94)",
+          "oklch(72% 0.125 94)",
+          "oklch(84% 0.147 94)",
+          "oklch(95% 0.140 94)"
+        ]
+      },
+      "strip-blue": {
+        "role": "secondary",
+        "displayName": "Blu INT · NOTTE",
+        "canonical": "oklch(48.8% 0.130 265)",
+        "tonalRamp": [
+          "oklch(15% 0.077 265)",
+          "oklch(26% 0.094 265)",
+          "oklch(37% 0.112 265)",
+          "oklch(48% 0.129 265)",
+          "oklch(60% 0.113 265)",
+          "oklch(72% 0.094 265)",
+          "oklch(84% 0.075 265)",
+          "oklch(95% 0.058 265)"
+        ]
+      },
+      "strip-green": {
+        "role": "tertiary",
+        "displayName": "Verde EST · NOTTE",
+        "canonical": "oklch(52.5% 0.103 146)",
+        "tonalRamp": [
+          "oklch(15% 0.057 146)",
+          "oklch(26% 0.070 146)",
+          "oklch(37% 0.084 146)",
+          "oklch(48% 0.097 146)",
+          "oklch(60% 0.094 146)",
+          "oklch(72% 0.079 146)",
+          "oklch(84% 0.064 146)",
+          "oklch(95% 0.050 146)"
+        ]
+      },
+      "strip-salmon": {
+        "role": "tertiary",
+        "displayName": "Salmone attenuato (in arrivo)",
+        "canonical": "oklch(80.1% 0.089 32)",
+        "tonalRamp": [
+          "oklch(15% 0.022 32)",
+          "oklch(26% 0.031 32)",
+          "oklch(37% 0.043 32)",
+          "oklch(48% 0.055 32)",
+          "oklch(60% 0.068 32)",
+          "oklch(72% 0.080 32)",
+          "oklch(84% 0.085 32)",
+          "oklch(95% 0.073 32)"
+        ]
+      },
+      "strip-beige": {
+        "role": "tertiary",
+        "displayName": "Beige attenuato (in arrivo)",
+        "canonical": "oklch(89.0% 0.023 85)",
+        "tonalRamp": [
+          "oklch(15% 0.006 85)",
+          "oklch(26% 0.006 85)",
+          "oklch(37% 0.009 85)",
+          "oklch(48% 0.012 85)",
+          "oklch(60% 0.015 85)",
+          "oklch(72% 0.018 85)",
+          "oklch(84% 0.022 85)",
+          "oklch(95% 0.021 85)"
+        ]
+      },
+      "cue": {
+        "role": "tertiary",
+        "displayName": "Rosso ciak (errori)",
+        "canonical": "oklch(51.1% 0.178 28)",
+        "tonalRamp": [
+          "oklch(15% 0.101 28)",
+          "oklch(26% 0.124 28)",
+          "oklch(37% 0.148 28)",
+          "oklch(48% 0.171 28)",
+          "oklch(60% 0.159 28)",
+          "oklch(72% 0.133 28)",
+          "oklch(84% 0.108 28)",
+          "oklch(95% 0.084 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 di pagina e titolo della scheda app; sempre maiuscolo."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titoli di sezione."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nomi delle strisce, titoli di blocco, barra di fine giornata, bottoni grandi."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragrafi, 42–62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Link di navigazione, bottoni piccoli, chiavi del cartellino."
+      },
+      "code": {
+        "displayName": "Codice",
+        "purpose": "Solo codici scena, numeri di striscia, formati e conteggi."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-strong",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entrate, hover della striscia, accordion, press."
+      },
+      {
+        "name": "ease-in-out-strong",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Wipe della barra di fine giornata."
+      },
+      {
+        "name": "strip-in",
+        "value": "560ms ease-out-strong; translateX(-28px) + opacity; stagger 70ms da 120ms",
+        "purpose": "Ingresso delle strisce nel tabellone."
+      },
+      {
+        "name": "wipe-in",
+        "value": "700ms ease-in-out-strong; clip-path inset(0 100% 0 0)",
+        "purpose": "Barra di fine giornata che si stende da sinistra."
+      },
+      {
+        "name": "rise-in",
+        "value": "640ms ease-out-strong; translateY(14px) + opacity",
+        "purpose": "H1 e intestazione di pagina."
+      },
+      {
+        "name": "strip-hover",
+        "value": "200ms ease-out-strong; translateX(6px)",
+        "purpose": "La striscia esce dal telaio al passaggio."
+      },
+      {
+        "name": "accordion",
+        "value": "300ms ease-out-strong; grid-template-rows 0fr -> 1fr",
+        "purpose": "Apertura in posto della striscia."
+      },
+      {
+        "name": "press",
+        "value": "160ms ease-out-strong; scale(0.97)",
+        "purpose": "Feedback di pressione su ogni bottone."
+      },
+      {
+        "name": "phone-crossfade",
+        "value": "500ms ease-out-strong; opacity + blur(3px); autoplay 3.2s",
+        "purpose": "Screenshot nel telefono."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "strip-in, wipe-in, rise-in: none; scroll-behavior: auto; autoplay screenshot off",
+        "purpose": "Percorso a movimento ridotto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Striscia EST · GIORNO",
+      "kind": "custom",
+      "refersTo": "strip-est-giorno",
+      "description": "Riga del piano di lavorazione per uno strumento; il colore è il codice scena.",
+      "html": "<div class=\"ds-strip ds-strip-yellow\" tabindex=\"0\"><span class=\"ds-strip-num\">02</span><span><span class=\"ds-strip-name\">Plan Budget Pro</span><span class=\"ds-strip-role\">Budget e cashflow</span></span><span class=\"ds-strip-code\">EST · GIORNO</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div>",
+      "css": ".ds-strip { display:grid; grid-template-columns:2.75rem minmax(0,1fr) auto auto; align-items:center; gap:12px; padding:12px 16px; border:1px solid var(--color-ink); border-radius:0; font-family:var(--font-sans, Geist, system-ui, sans-serif); transition:transform 200ms cubic-bezier(0.23,1,0.32,1); cursor:pointer; } .ds-strip:hover { transform:translateX(6px); } .ds-strip:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; } .ds-strip-num, .ds-strip-code { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px; font-variant-numeric:tabular-nums; } .ds-strip-name { display:block; font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; font-size:2rem; line-height:1; text-transform:uppercase; letter-spacing:0.005em; } .ds-strip-role { display:block; margin-top:4px; font-size:13px; line-height:1.25; } .ds-strip-yellow { background:var(--color-strip-yellow); color:var(--color-ink); }"
+    },
+    {
+      "name": "Striscia INT · NOTTE",
+      "kind": "custom",
+      "refersTo": "strip-int-notte",
+      "description": "Variante notte: fondo blu, testo bianco.",
+      "html": "<div class=\"ds-strip ds-strip-blue\" tabindex=\"0\"><span class=\"ds-strip-num\">03</span><span><span class=\"ds-strip-name\">Smart Scheduling Pro</span><span class=\"ds-strip-role\">Spoglio e piano di lavorazione</span></span><span class=\"ds-strip-code\">INT · NOTTE</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></div>",
+      "css": ".ds-strip { display:grid; grid-template-columns:2.75rem minmax(0,1fr) auto auto; align-items:center; gap:12px; padding:12px 16px; border:1px solid var(--color-ink); border-radius:0; font-family:var(--font-sans, Geist, system-ui, sans-serif); transition:transform 200ms cubic-bezier(0.23,1,0.32,1); cursor:pointer; } .ds-strip:hover { transform:translateX(6px); } .ds-strip:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; } .ds-strip-num, .ds-strip-code { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px; font-variant-numeric:tabular-nums; } .ds-strip-name { display:block; font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; font-size:2rem; line-height:1; text-transform:uppercase; letter-spacing:0.005em; } .ds-strip-role { display:block; margin-top:4px; font-size:13px; line-height:1.25; } .ds-strip-blue { background:var(--color-strip-blue); color:#FFFFFF; }"
+    },
+    {
+      "name": "Tabellone con barra di fine giornata",
+      "kind": "custom",
+      "refersTo": "board-frame",
+      "description": "Telaio paper-deep che impila le strisce a 4px; la barra d'inchiostro separa online e in arrivo.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-board-strip ds-bw\"><span class=\"ds-bs-name\">Docu-SmartSet</span><span class=\"ds-bs-code\">INT · GIORNO</span></div><div class=\"ds-board-strip ds-by\"><span class=\"ds-bs-name\">Plan Budget Pro</span><span class=\"ds-bs-code\">EST · GIORNO</span></div><div class=\"ds-daybreak\"><span class=\"ds-db-title\">Fine giorno 1</span><span class=\"ds-bs-code\">4 strumenti online</span></div><div class=\"ds-board-strip ds-bsal\"><span class=\"ds-bs-name\">RunSet</span><span class=\"ds-bs-code\">IN ARRIVO</span></div></div>",
+      "css": ".ds-board { display:flex; flex-direction:column; gap:4px; padding:8px; background:var(--color-paper-deep); border:1px solid var(--color-ink); } .ds-board-strip { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border:1px solid var(--color-ink); color:var(--color-ink); } .ds-bw { background:#FFFFFF; } .ds-by { background:var(--color-strip-yellow); } .ds-bsal { background:var(--color-strip-salmon); } .ds-bs-name, .ds-db-title { font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.005em; line-height:1; } .ds-bs-name { font-size:1.5rem; } .ds-db-title { font-size:1.125rem; } .ds-bs-code { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px; } .ds-daybreak { display:flex; justify-content:space-between; align-items:center; padding:8px 16px; background:var(--color-ink); color:var(--color-paper); animation:ds-wipe 700ms cubic-bezier(0.77,0,0.175,1) both; } @keyframes ds-wipe { from { clip-path:inset(0 100% 0 0); } } @media (prefers-reduced-motion: reduce) { .ds-daybreak { animation:none; } }"
+    },
+    {
+      "name": "Bottone primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Azione primaria piccola: inchiostro pieno, Geist 500.",
+      "html": "<button class=\"ds-btn-primary\">Scarica <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--color-ink); border-radius:0; cursor:pointer; transition:transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms, border-color 150ms; background:var(--color-ink); color:var(--color-paper); padding:12px 20px; font-family:Geist, system-ui, sans-serif; font-weight:500; font-size:14px; } .ds-btn-primary:active { transform:scale(0.97); } .ds-btn-primary:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; } .ds-btn-primary:hover { background:var(--color-strip-blue); border-color:var(--color-strip-blue); }"
+    },
+    {
+      "name": "Bottone primario grande",
+      "kind": "button",
+      "refersTo": "button-primary-display",
+      "description": "Azione principale di pagina in Display maiuscolo.",
+      "html": "<button class=\"ds-btn-display\">Apri Plan Budget Pro <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-display { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--color-ink); border-radius:0; cursor:pointer; transition:transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms, border-color 150ms; background:var(--color-ink); color:var(--color-paper); padding:14px 24px; font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; font-size:1.25rem; text-transform:uppercase; letter-spacing:0.005em; } .ds-btn-display:active { transform:scale(0.97); } .ds-btn-display:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; }"
+    },
+    {
+      "name": "Bottone su inchiostro",
+      "kind": "button",
+      "refersTo": "button-on-ink",
+      "description": "Azione su fondo inchiostro (footer): giallo EST · GIORNO.",
+      "html": "<div class=\"ds-ink-bg\"><button class=\"ds-btn-onink\">Invia messaggio</button></div>",
+      "css": ".ds-ink-bg { background:var(--color-ink); padding:24px; } .ds-btn-onink { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--color-ink); border-radius:0; cursor:pointer; transition:transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms, border-color 150ms; background:var(--color-strip-yellow); border-color:var(--color-strip-yellow); color:var(--color-ink); padding:12px 24px; font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; font-size:1.25rem; text-transform:uppercase; } .ds-btn-onink:active { transform:scale(0.97); } .ds-btn-onink:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; }"
+    },
+    {
+      "name": "Campo su inchiostro",
+      "kind": "input",
+      "refersTo": "input-on-ink",
+      "description": "Campo del modulo contatti: trasparente, bordo carta al 40%, focus giallo.",
+      "html": "<div class=\"ds-ink-bg\"><label class=\"ds-field-label\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"nome@produzione.it\"></label></div>",
+      "css": ".ds-ink-bg { background:var(--color-ink); padding:24px; } .ds-field-label { display:flex; flex-direction:column; gap:6px; font-family:Geist, system-ui, sans-serif; font-size:14px; color:var(--color-paper); } .ds-input { width:100%; border:1px solid color-mix(in srgb, var(--color-paper) 40%, transparent); background:transparent; color:var(--color-paper); padding:10px 12px; border-radius:0; font:inherit; transition:border-color 150ms; } .ds-input:focus { border-color:var(--color-strip-yellow); outline:none; }"
+    },
+    {
+      "name": "Cartellino d'intestazione",
+      "kind": "card",
+      "refersTo": "header-board",
+      "description": "Tabella a definizioni con filetti: fatti verificabili accanto al titolo.",
+      "html": "<dl class=\"ds-hb\"><div><dt>Per</dt><dd>Registi, aiuto regia, producer</dd></div><div><dt>Dove</dt><dd>Sul telefono, in pre-produzione e sul set</dd></div></dl>",
+      "css": ".ds-hb { margin:0; border:1px solid var(--color-ink); background:#FFFFFF; font-family:Geist, system-ui, sans-serif; font-size:14px; color:var(--color-ink); } .ds-hb > div { display:grid; grid-template-columns:6.5rem 1fr; } .ds-hb > div + div { border-top:1px solid var(--color-ink); } .ds-hb dt { border-right:1px solid var(--color-ink); padding:8px 12px; font-size:13px; font-weight:500; } .ds-hb dd { margin:0; padding:8px 12px; }"
+    },
+    {
+      "name": "Navigazione",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Barra fissa su carta: marchio a strisce, link con sottolineatura spessa.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 20 24\" width=\"20\" height=\"24\" aria-hidden=\"true\"><rect x=\"0.5\" y=\"0.5\" width=\"3.5\" height=\"23\" fill=\"#fff\" stroke=\"#1C1C1C\"/><rect x=\"5\" width=\"4\" height=\"24\" fill=\"#F7D44C\"/><rect x=\"10\" width=\"4\" height=\"24\" fill=\"#3B5BA9\"/><rect x=\"15\" width=\"4\" height=\"24\" fill=\"#3F7A45\"/></svg><span>SmartSet</span></a><nav><a href=\"#\">Le app</a><a href=\"#\">Documenti</a><a href=\"#\">Chi siamo</a><a href=\"#\">Contatti</a></nav></header>",
+      "css": ".ds-nav { display:flex; justify-content:space-between; align-items:center; height:64px; padding:0 24px; background:var(--color-paper); border-bottom:1px solid var(--color-ink); color:var(--color-ink); } .ds-brand { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; } .ds-brand span { font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:800; font-size:1.875rem; line-height:1; text-transform:uppercase; } .ds-nav nav { display:flex; gap:32px; } .ds-nav nav a { color:inherit; font-family:Geist, system-ui, sans-serif; font-size:14px; font-weight:500; text-decoration:none; text-decoration-thickness:2px; text-underline-offset:6px; } .ds-nav nav a:hover { text-decoration-line:underline; } .ds-nav a:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; }"
+    },
+    {
+      "name": "Striscia documento",
+      "kind": "custom",
+      "refersTo": "doc-strip",
+      "description": "Modulo scaricabile come striscia bianca con bottone inchiostro.",
+      "html": "<div class=\"ds-doc\"><div><div class=\"ds-doc-head\"><h3>Liberatoria troupe</h3><span>PDF</span></div><p>Modello standard pronto da stampare o far firmare.</p></div><button class=\"ds-btn-primary\">Scarica</button></div>",
+      "css": ".ds-doc { display:flex; align-items:center; gap:24px; padding:16px 20px; background:#FFFFFF; border:1px solid var(--color-ink); color:var(--color-ink); font-family:Geist, system-ui, sans-serif; } .ds-doc > div { flex:1; } .ds-doc-head { display:flex; align-items:baseline; gap:12px; } .ds-doc h3 { margin:0; font-family:'Big Shoulders Display','Arial Narrow',sans-serif; font-weight:700; font-size:1.875rem; line-height:1; text-transform:uppercase; } .ds-doc-head span { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px; color:var(--color-ink-soft); } .ds-doc p { margin:8px 0 0; font-size:14px; line-height:1.625; color:var(--color-ink-soft); } .ds-btn-primary { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--color-ink); border-radius:0; cursor:pointer; transition:transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms, border-color 150ms; background:var(--color-ink); color:var(--color-paper); padding:12px 20px; font-weight:500; font-size:14px; font-family:inherit; } .ds-btn-primary:active { transform:scale(0.97); } .ds-btn-primary:focus-visible { outline:2px solid var(--color-strip-blue); outline-offset:3px; } .ds-btn-primary:hover { background:var(--color-strip-blue); border-color:var(--color-strip-blue); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il piano di lavorazione",
+    "overview": "Il sito è un tabellone da ufficio produzione. Ogni strumento è una striscia del piano di lavorazione (PDL), colorata con il codice che chi lavora sul set legge senza pensarci: INT o EST, GIORNO o NOTTE. Carta calda, inchiostro quasi nero, filetti da 1px, angoli vivi. La pagina non vende con card e gradienti: impagina, come una stripboard appesa al muro.\n\nLa densità è quella di un documento di lavoro: strisce strette impilate a 4px di distanza, tabelle d'intestazione con filetti, titoli enormi e compressi in maiuscolo. La profondità non esiste come ombra; esiste come telaio (il tabellone beige che contiene le strisce) e come movimento (la striscia che esce di qualche pixel dal telaio al passaggio). Le uniche immagini sono screenshot reali delle app dentro una cornice di telefono.\n\nIl mondo è chiaro e professionale, mai cupo o cinematografico: la luce è quella di un ufficio di produzione, non di una sala buia.",
+    "keyCharacteristics": [
+      "Strisce colorate con la semantica INT/EST · GIORNO/NOTTE come unità di contenuto.",
+      "Carta (#F4F1EA) come fondo, inchiostro (#1C1C1C) per testo, filetti e azioni.",
+      "Big Shoulders Display maiuscolo per titoli e nomi; Geist per il testo; JetBrains Mono solo per codici e numeri.",
+      "Angoli vivi e filetti da 1px ovunque, tranne la cornice del telefono.",
+      "Nessuna ombra: la profondità è telaio, colore pieno e spostamento.",
+      "Movimento meccanico e breve: le strisce entrano, le barre si stendono, i pannelli si aprono in posto."
+    ],
+    "rules": [
+      {
+        "name": "The Codice Scena Rule",
+        "body": "Il colore di una striscia è un codice, non un tema: bianco = INT·GIORNO, giallo = EST·GIORNO, blu = INT·NOTTE, verde = EST·NOTTE, salmone e beige = in arrivo. Un nuovo strumento prende il colore del suo codice, e il codice (`app.code`) è sempre scritto sulla striscia in mono.",
+        "section": "colors"
+      },
+      {
+        "name": "The Testo Pieno Rule",
+        "body": "Su giallo, bianco, salmone e beige il testo è inchiostro; su blu e verde è bianco. I filetti interni alle strisce usano il colore del testo al 25% (`currentColor`), così funzionano su ogni striscia senza varianti.",
+        "section": "colors"
+      },
+      {
+        "name": "The Maiuscolo Display Rule",
+        "body": "Ogni testo in Big Shoulders Display è maiuscolo (`.font-display` impone `text-transform: uppercase` e 0.005em di spaziatura). Il testo si scrive in tondo nel sorgente; il maiuscolo lo fa lo stile.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Solo Codici Rule",
+        "body": "JetBrains Mono compare solo su codici scena, numeri di striscia, formati e conteggi. Mai su frasi, titoli o etichette di sezione.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pila Stretta Rule",
+        "body": "Elementi in serie (strisce, documenti, \"altri strumenti\") stanno in pila verticale a 4px di distanza, ciascuno col proprio bordo da 1px. Mai griglie di card uguali.",
+        "section": "layout"
+      },
+      {
+        "name": "The Niente Ombre Rule",
+        "body": "Nessuna ombra, nessun blur di superficie, nessun gradiente. Se un elemento deve stare \"sopra\", si incornicia con un filetto da 1px o si mette su un fondo pieno diverso.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** dare a ogni nuovo strumento una striscia nel colore del suo codice scena e scrivere il codice in mono sulla striscia.",
+      "**Do** impilare gli elementi in serie a 4px con bordo inchiostro da 1px, angoli vivi.",
+      "**Do** usare Big Shoulders Display (sempre maiuscolo) per titoli, nomi di striscia e bottoni grandi; Geist per tutto il resto.",
+      "**Do** mostrare le app con screenshot reali nella cornice del telefono.",
+      "**Do** usare inchiostro pieno per l'azione primaria e giallo EST·GIORNO solo come evidenziatore o azione su fondo inchiostro.",
+      "**Do** tenere le curve fuori dal sistema, salvo cornice del telefono e pallini."
+    ],
+    "donts": [
+      "**Don't** usare ombre, gradienti o blur di superficie.",
+      "**Don't** usare JetBrains Mono per frasi, titoli o etichette di sezione.",
+      "**Don't** usare il colore di una striscia fuori dal suo significato (per esempio il verde EST·NOTTE come accento generico).",
+      "**Don't** costruire griglie di card uguali o hero SaaS: gli strumenti stanno nel tabellone.",
+      "**Don't** virare verso un look cupo o da sala buia: il fondo resta carta.",
+      "**Don't** mettere etichette sopratitolo (kicker) sopra i titoli: il codice scena sulla striscia è l'unica etichetta."
+    ]
+  }
+}
