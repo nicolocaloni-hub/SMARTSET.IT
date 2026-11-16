@@ -1,10 +1,12 @@
-import { useState, FormEvent } from 'react';
+import { useRef, useState, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, ArrowRight, Loader2 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { appsData } from '../data/apps';
 
 const CONTACT_EMAIL = 'smartset.info00@gmail.com';
+
+const COOLDOWN_MS = 60_000;
 
 const fieldClass =
   'w-full border border-paper/40 bg-transparent px-3 py-2.5 text-paper placeholder:text-[#A9A49A] transition-colors focus:border-strip-yellow focus:outline-none';
@@ -15,10 +17,21 @@ export default function Footer() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot
+  const lastSentAt = useRef(0);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (website) return;
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (name.length > 100 || email.length > 254 || message.length > 2000) return;
+
+    const wait = COOLDOWN_MS - (Date.now() - lastSentAt.current);
+    if (wait > 0) {
+      setStatus('error');
+      setError(`Attendi ${Math.ceil(wait / 1000)} secondi prima di inviare un altro messaggio.`);
+      return;
+    }
 
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -33,6 +46,7 @@ export default function Footer() {
 
     setStatus('sending');
     setError('');
+    lastSentAt.current = Date.now();
     try {
       await emailjs.send(
         serviceId,
@@ -45,7 +59,7 @@ export default function Footer() {
       setEmail('');
       setMessage('');
     } catch (err) {
-      console.error('Invio email non riuscito:', err);
+      console.error('Invio email non riuscito:', err instanceof Error ? err.message : 'errore sconosciuto');
       setStatus('error');
       setError(`Il messaggio non è partito. Riprova tra poco o scrivici a ${CONTACT_EMAIL}.`);
     }
@@ -81,12 +95,23 @@ export default function Footer() {
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 lg:col-span-5 lg:col-start-8">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="absolute left-[-9999px] h-0 w-0 opacity-0"
+          />
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 text-sm">
               Nome e cognome
               <input
                 type="text"
                 autoComplete="name"
+                maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
@@ -99,6 +124,7 @@ export default function Footer() {
               <input
                 type="email"
                 autoComplete="email"
+                maxLength={254}
                 placeholder="nome@produzione.it"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -112,6 +138,7 @@ export default function Footer() {
             Messaggio
             <textarea
               rows={5}
+              maxLength={2000}
               placeholder="Sto preparando un corto a marzo e mi serve…"
               value={message}
               onChange={(e) => {

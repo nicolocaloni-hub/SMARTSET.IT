@@ -21,7 +21,7 @@ export default function DocStrip({ id, name, description, format, text }: Props)
       await downloadPDF(text, name, `${id}.pdf`);
       setState('idle');
     } catch (error) {
-      console.error('Errore nella generazione del PDF:', error);
+      console.error('Errore nella generazione del PDF:', error instanceof Error ? error.message : 'errore sconosciuto');
       setState('error');
     }
   };
