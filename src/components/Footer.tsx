@@ -37,7 +37,7 @@ export default function Footer() {
       await emailjs.send(
         serviceId,
         templateId,
-        { from_name: name, user_email: email, message, to_email: CONTACT_EMAIL },
+        { from_name: name, user_email: email, message },
         publicKey,
       );
       setStatus('sent');
