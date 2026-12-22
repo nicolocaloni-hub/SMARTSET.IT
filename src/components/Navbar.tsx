@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 
 const navLinks = [
   { name: 'Le app', path: '/#apps' },
@@ -68,16 +67,11 @@ export default function Navbar() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
+      {isOpen && (
+          <nav
             id="menu-mobile"
             aria-label="Principale"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8, transition: { duration: 0.12 } }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="border-t border-ink bg-paper md:hidden"
+            className="menu-enter border-t border-ink bg-paper md:hidden"
           >
             <ul className="flex flex-col px-4 py-3">
               {navLinks.map((link) => (
@@ -88,9 +82,8 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </nav>
+      )}
     </header>
   );
 }

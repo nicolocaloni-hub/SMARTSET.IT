@@ -136,7 +136,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-ink-soft">
             Web app per registi, aiuto registi e producer del cinema indipendente. Contratti, budget, piano di
-            lavorazione e attrezzatura: dal telefono, senza installare nulla.
+            lavorazione, trasporti e attrezzatura: dal telefono, senza installare nulla.
           </p>
 
           <dl className="mt-8 border border-ink bg-white text-sm">

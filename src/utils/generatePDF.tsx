@@ -49,5 +49,5 @@ export const downloadPDF = async (text: string, title: string, filename: string)
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // Safari legge il file dopo il clic
 };
