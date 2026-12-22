@@ -110,18 +110,20 @@ export const appsData: AppInfo[] = [
   {
     id: 'runset',
     name: 'RunSet',
-    code: 'IN ARRIVO',
+    code: 'EST · ALBA',
     strip: 'salmon',
-    role: 'ODG e comunicazioni',
-    shortDescription: 'Il motore del tuo set: ordini del giorno e comunicazioni.',
+    role: 'Runner e trasporti',
+    shortDescription: 'Runner, cast, troupe e set sulla stessa mappa, aggiornata in tempo reale.',
     description:
-      'Genera e distribuisci ordini del giorno interattivi, traccia le presenze e avvisa tutta la troupe con le notifiche.',
+      'Coordina i trasporti della produzione da una mappa condivisa: assegni le persone ai runner, vedi chi è in viaggio e chi è stato recuperato. Il runner entra da un link, senza password.',
     features: [
-      { title: 'Call sheet smart', description: 'ODG dinamici che si aggiornano in tempo reale per tutti.' },
-      { title: 'Notifiche push', description: 'Avvisa subito la troupe di cambi di programma o meteo.' },
-      { title: 'Tracciamento orari', description: 'Registra ingressi, uscite e straordinari.' },
+      { title: 'Mappa in tempo reale', description: 'La posizione dei runner che la condividono, con persone e set sulla stessa mappa.' },
+      { title: 'Recuperi confermati', description: 'Vicino alla persona assegnata il runner conferma il recupero con un tocco.' },
+      { title: 'Avvisi rapidi', description: 'Traffico, imprevisti e arrivi segnalati alla produzione, anche con notifiche push.' },
+      { title: 'Riepilogo di giornata', description: 'Recuperi, ritardi e chilometri per runner, da scaricare in CSV.' },
     ],
-    status: 'soon',
+    url: 'https://runset.smart-set.it/',
+    status: 'online',
     screenshots: [],
   },
   {

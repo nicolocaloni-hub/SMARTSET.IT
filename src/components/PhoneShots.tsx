@@ -50,7 +50,7 @@ export default function PhoneShots({ shots, name, className = 'w-[180px] sm:w-[2
         ))}
       </div>
       {shots.length > 1 && (
-        <div className="mt-3 flex justify-center gap-1.5">
+        <div className="mt-1 flex justify-center">
           {shots.map((_, k) => (
             <button
               key={k}
@@ -58,10 +58,14 @@ export default function PhoneShots({ shots, name, className = 'w-[180px] sm:w-[2
               onClick={() => setIndex(k)}
               aria-label={`Mostra schermata ${k + 1}`}
               aria-current={k === index}
-              className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-                k === index ? 'w-6 bg-current' : 'w-1.5 bg-current/30 hover:bg-current/60'
-              }`}
-            />
+              className="group flex h-8 min-w-6 items-center justify-center px-1"
+            >
+              <span
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
+                  k === index ? 'w-6 bg-current' : 'w-1.5 bg-current/30 group-hover:bg-current/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}

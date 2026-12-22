@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { appsData, stripClass } from '../data/apps';
+import NotFound from './NotFound';
 import PhoneShots from '../components/PhoneShots';
 
 export default function AppDetail() {
@@ -13,7 +14,7 @@ export default function AppDetail() {
     window.scrollTo(0, 0);
   }, [appId]);
 
-  if (!app) return <Navigate to="/" replace />;
+  if (!app) return <NotFound />;
 
   const soon = app.status === 'soon';
   const others = appsData.filter((a) => a.id !== app.id);

@@ -91,6 +91,16 @@ a {
   animation: rise-in 640ms var(--ease-out-strong) both;
 }
 
+.menu-enter {
+  animation: menu-in 220ms var(--ease-out-strong) both;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
 .press {
   transition: transform 160ms var(--ease-out-strong);
 }
@@ -104,7 +114,8 @@ a {
   }
   .strip-enter,
   .wipe-enter,
-  .rise-enter {
+  .rise-enter,
+  .menu-enter {
     animation: none;
   }
 }
